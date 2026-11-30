@@ -67,6 +67,7 @@ details{grid-column:1/-1}.sim{width:100%;max-width:380px;height:auto;display:blo
 .dot{font:700 10px "Zen Kaku Gothic New";padding:0 3px;border-radius:4px;color:#fff;line-height:14px}
 .dA{background:var(--or)}.dB{background:var(--bl)}.dC{background:#2a9d6f}.dS{background:#8a5cf6}.dP{background:var(--mute)}
 .shop li{padding:4px 0}
+.bb{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--ink);background:var(--or2);border-radius:8px;padding:6px 10px}.bb span{font-weight:700;color:var(--or);margin-right:6px}
 .tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;text-decoration:none}
 .tC{background:#2a9d6f;color:#fff}.tA{background:var(--or);color:#fff}.tB{background:var(--bl);color:#fff}.tX{background:var(--line);color:var(--ink)}
 form.card{display:grid;gap:10px}
@@ -121,8 +122,10 @@ nav a.on{color:var(--or);border-top-color:var(--or)}
 
 <section id="daily">
   <h2>体幹（毎日・練習前）</h2>
+  <div class="bb" style="margin:0 0 8px"><span>バスケでは</span>空中や接触でも体がぶれず、シュートが安定する。腰（ヘルニア）を守る土台にもなる</div>
   <div class="card" id="coreList"></div>
   <h2>足首（毎日・体幹と一緒に）</h2>
+  <div class="bb" style="margin:0 0 8px"><span>バスケでは</span>バスケで一番多い足首の捻挫を防ぐ。着地やストップで踏ん張れるようになる</div>
   <p class="note">バランス練習だけでも足首捻挫のリスクは約35%下がる。簡単になったら目を閉じる、タオルの上で行う。</p>
   <div class="card" id="ankleList"></div>
   <h2>動的ストレッチ（練習・ジムの前）</h2>
@@ -304,6 +307,7 @@ function simLoop(ts){
 requestAnimationFrame(simLoop);
 const TSPEC={"core-c1":[10,5,5,"10秒×5"],"core-c2":[25,3,10,"25秒×3"],"core-c3":[10,5,5,"10秒×5"],"ank-k1":[30,2,5,"30秒×2"],"ank-k5":[30,2,5,"30秒×2"]};
 ST.forEach(v=>TSPEC["st-"+v[0]]=[30,2,5,"30秒×2"]);
+const BB={a1:"リバウンド、ブロック、ジャンプシュートの打点、ダンク",a2:"片脚で踏み切るレイアップやダンク、ドライブの一歩目、着地の安定",a3:"ダッシュからの急停止、もも裏の肉離れ予防",a9:"ジャンプと着地をくり返す膝（膝の皿の下の腱）を守る",a4:"頭上でのリバウンド、シュートでボールを上に押し出す力",a5:"肩の安定。試合の後半でもシュートフォームで肘の高さを保つ",a6:"リバウンドでボールを引き寄せる、接触されても上半身がぶれない",a7:"シュートのリリースで肘を伸ばしきる力、スリーの飛距離、速いパス",a8:"空中で接触されても体がぶれない、シュートフォームの安定、腰を守る",b1:"ディフェンスの横のスライド、切り返し、横に跳んだあとの着地",b2:"ダッシュの加速、方向転換、ジャンプ、ポジション争いの押し合い",b3:"片脚で踏み切ってリングへ跳ぶ動き、ドライブの一歩目",b4:"全力ダッシュでのもも裏の肉離れ予防",b5:"胸からの強いパス、接触で押し返す力",b6:"肩甲骨の安定、リバウンドでボールを引き寄せる、姿勢",b7:"シュートで使う肩の後ろ側を強くして、肩のケガを防ぐ",b8:"シュートで肘を伸ばす最後のひと押し、スリーの飛距離",b9:"接触されても体がねじれない、ドライブ中の体幹の安定"};
 const W="日月火水木金土";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -320,7 +324,8 @@ const saveChecks=()=>LS.set("sg-checks",checks);
 function exCard(e){
   const done=checks[e.id]||[];
   const lamps=Array.from({length:e.s},(_,i)=>`<button class="lamp${done.includes(i)?" done":""}" data-ex="${e.id}" data-i="${i}" aria-pressed="${done.includes(i)}" aria-label="${esc(e.n)} ${i+1}セット目">${i+1}</button>`).join("");
-  return `<div class="card ex"><div class="nm">${esc(e.n)}</div><div class="rx num">${e.s}×${esc(e.r)}</div>
+  const bb=BB[e.sim||e.id];
+  return `<div class="card ex"><div class="nm">${esc(e.n)}</div><div class="rx num">${e.s}×${esc(e.r)}</div>${bb?`<div class="bb"><span>バスケでは</span>${esc(bb)}</div>`:""}
   <div class="lamps">${lamps}</div>
   <details data-sim="${e.sim||e.id}"><summary>動きを見る・ポイント</summary><svg class="sim" viewBox="0 -24 200 160" role="img" aria-label="${esc(e.n)}の動き"></svg><p class="tip">${esc(e.t)}</p></details><div class="row"><button class="btn tb" type="button" data-restfor="${e.id}">⏱ 休憩タイマー</button><a class="yt" href="${yt(e.q||e.n)}" target="_blank" rel="noopener">▶ YouTubeで解説動画を探す</a></div></div>`}
 
