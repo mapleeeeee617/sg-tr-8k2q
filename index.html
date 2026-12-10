@@ -265,8 +265,8 @@ const Q={a1:"垂直跳び やり方",a2:"ブルガリアンスクワット ダ�
 const pk=(pre,arr,id,o={})=>{const e=arr.find(x=>x.id===id);return {...e,...o,id:pre+id,sim:e.sim||id}};
 const A=[pk("L1",XA,"a1"),pk("L1",XA,"a2"),pk("L1",XA,"a9"),pk("L1",XA,"a3"),pk("L1",XA,"a8")];
 const B=[pk("L2",XB,"b1"),pk("L2",XB,"b2"),pk("L2",XB,"b3"),pk("L2",XB,"b4"),pk("L2",XB,"b9")];
-const C=[pk("U1",XB,"b5"),pk("U1",XA,"a4"),pk("U1",XA,"a6"),pk("U1",XA,"a5"),pk("U1",XA,"a10"),pk("U1",XA,"a7")];
-const D=[pk("U2",XB,"b6"),pk("U2",XA,"a6"),pk("U2",XB,"b5"),pk("U2",XA,"a5",{s:3}),pk("U2",XB,"b7"),pk("U2",XB,"b8")];
+const C=[pk("U1",XA,"a4"),pk("U1",XA,"a6"),pk("U1",XB,"b5"),pk("U1",XA,"a5"),pk("U1",XA,"a10"),pk("U1",XA,"a7")];
+const D=[pk("U2",XB,"b6"),pk("U2",XB,"b5"),pk("U2",XA,"a6"),pk("U2",XA,"a5",{s:3}),pk("U2",XB,"b7"),pk("U2",XB,"b8")];
 const DN={A:"下半身① ジャンプ・もも前",B:"下半身② 横・お尻・もも裏",C:"上半身① 押す",D:"上半身② 引く"};
 const ST0=x=>[x,20,x,31,x,70,x,99,x,128,x,99,x,128,x,50,x+1,68,x,50,x+1,68];
 const SIM={
